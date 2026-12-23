@@ -1,0 +1,23 @@
+/* Style provisoire de la page de Lilou */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+.page h1, .page p { width: 100%; margin: 0; }
+.bouton {
+  padding: 18px 32px;
+  font-size: 1.2rem;
+  color: #111;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
