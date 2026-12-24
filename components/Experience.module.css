@@ -1,0 +1,16 @@
+.scene { position: relative; min-height: 100dvh; overflow: hidden; display: grid; isolation: isolate; }
+.phase {
+  position: relative; z-index: 1; min-height: 100dvh; min-width: 0;
+  display: grid; justify-items: center; align-content: center; gap: 26px;
+  padding: max(28px, env(safe-area-inset-top)) 28px max(28px, env(safe-area-inset-bottom)); text-align: center;
+}
+.jeu { position: relative; z-index: 1; height: 100dvh; min-width: 0; }
+.accueil {
+  position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); left: 18px;
+  min-width: 48px; min-height: 48px; display: grid; place-items: center;
+  font-size: 24px; text-decoration: none; border-radius: 50%; background: #ffffff55;
+}
+.points { display: flex; gap: 10px; justify-content: center; }
+.points i { width: 11px; height: 11px; border-radius: 50%; background: currentColor; opacity: .25; transition: opacity .3s; }
+.points i[data-on="true"] { opacity: 1; }
+.rejouer { background: none; border: 0; padding: 14px; text-decoration: underline; opacity: .75; font-size: 17px; }

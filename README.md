@@ -21,9 +21,12 @@ Scanner un QR par personne avant de découper et coller.
 ## Où modifier quoi
 | Quoi | Fichier |
 |---|---|
-| Cadeaux et messages | `data/cadeaux.js` |
-| Accueil | `app/page.js` + `app/accueil.module.css` |
-| Page d'une personne | `app/<prénom>/page.js` + `<prénom>.module.css` |
-| Logique commune `?g=id` | `components/Espace.js` |
+| Message et intro d'une personne | `app/<prénom>/page.js` |
+| Mini-jeu | `app/<prénom>/Jeu.js` |
+| Style | `app/<prénom>/<prénom>.module.css` |
+| Déroulé commun (intro, jeu, victoire, message) | `components/Experience.js` |
+| Voix, musiques, tête de Quentin | `public/medias/` (voir son LISEZ-MOI) |
+| Bruitages de secours | `lib/son.js` |
 
+Un QR mène à l'espace de la personne ; `?g=id` est accepté mais n'a pas d'effet.
 Ne change ni les `id`, ni les noms des dossiers, ni le domaine après impression.

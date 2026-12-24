@@ -1,23 +1,50 @@
-/* Style provisoire de la page de India */
-.page {
-  min-height: 100dvh;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
-  text-align: center;
-}
-.page h1, .page p { width: 100%; margin: 0; }
-.bouton {
-  padding: 18px 32px;
-  font-size: 1.2rem;
-  color: #111;
-  background: #fff;
-  border: 2px solid #111;
-  border-radius: 12px;
-  text-decoration: none;
-  cursor: pointer;
-}
+.page { color: #fff3dc; font-family: var(--texte), system-ui, sans-serif; background: radial-gradient(ellipse 60% 8% at 20% 0, #4a200d 98%, transparent), radial-gradient(ellipse 30% 13% at 62% 0, #4a200d 98%, transparent), radial-gradient(ellipse 26% 9% at 92% 0, #4a200d 98%, transparent), linear-gradient(#8f3d63, #c2557c 60%, #e58a7d); }
+.titre { font: 400 clamp(72px, 14vmin, 126px)/.95 var(--titre), cursive; color: #ffd35c; text-shadow: 0 5px 0 #4a200d; }
+.texte { font-size: clamp(22px, 3.1vmin, 27px); line-height: 1.45; max-width: 620px; font-weight: 500; }
+.usine { display: flex; align-items: flex-end; font-size: clamp(60px, 9vmin, 84px); }
+.usine span:nth-child(3) { font-size: 1.8em; line-height: 1; }
+.bouton { border: 3px dashed #a8741a; outline: 7px solid #ffd35c; border-radius: 6px; padding: 18px 36px; font-size: 25px; font-weight: 700; color: #5b2a10; background: #ffd35c; box-shadow: 0 14px 26px #0005; }
+.victoire { font: 400 clamp(110px, 24vmin, 210px)/1 var(--titre), cursive; color: #ffd35c; text-shadow: 0 8px 0 #4a200d; }
+.carte { max-width: 720px; padding: clamp(34px, 6vmin, 60px); border-radius: 34px; background: #5b2a10; border: 12px solid #7a3b1d; box-shadow: 0 0 0 6px #ffd35c, 0 26px 50px #0006; font-size: clamp(22px, 3.1vmin, 28px); line-height: 1.5; display: grid; gap: 18px; }
+.carte h2 { font: 400 56px/1 var(--titre), cursive; color: #ffd35c; }
+
+/* ---- Jeu ---- */
+.repas, .histoire, .gym { height: 100%; display: grid; justify-items: center; text-align: center; padding: max(20px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom)); }
+.repas { background: linear-gradient(#5f2437, #c2557c 60%, #e58a7d); grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+.repas h2, .gym h2 { font: 400 clamp(40px, 6.6vmin, 60px)/1 var(--titre), cursive; color: #ffd35c; text-shadow: 0 3px 0 #4a200d; }
+.repas p, .gym p { font-size: 20px; margin-top: 6px; }
+.jauge { margin: 14px auto 0; width: min(440px, 80vw); height: 24px; border-radius: 99px; background: #4a200d; padding: 4px; }
+.jauge i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ffd35c, #ff7b54); transition: width .4s; }
+.india { position: relative; min-height: 0; height: 100%; display: grid; justify-items: center; }
+.india svg { height: 100%; max-width: 92vw; min-height: 0; }
+.mot { position: absolute; top: 4%; left: 72%; width: max-content; max-width: 200px; background: #fff; color: #5b2a10; padding: 12px 20px; border-radius: 22px 22px 22px 4px; font-size: 23px; }
+.plateau { width: min(820px, 100%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: #7a3b1d; padding: 14px; border-radius: 26px; box-shadow: inset 0 0 0 5px #5b2a10; }
+.plateau button { border: 0; border-radius: 16px; background: #fff3dc; color: #5b2a10; font-size: 18px; font-weight: 600; padding: 8px; display: grid; justify-items: center; gap: 4px; }
+.plateau span { font-size: clamp(44px, 7vmin, 62px); line-height: 1.1; }
+.vol { position: fixed; z-index: 9; font-size: 64px; transform: translate(-50%, -50%); pointer-events: none; }
+.histoire { position: relative; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; }
+.histoire .india { grid-row: 2; }
+.louis { grid-row: 1; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.louis img, .louis span { width: clamp(150px, 25vmin, 220px); aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; border: 7px solid #ffd35c; font-size: 110px; background: #fff; }
+.louis p { background: #fff; color: #3a1c0c; border-radius: 28px 28px 4px 28px; padding: 20px 26px; font-size: 23px; font-weight: 600; max-width: 350px; }
+.dialogue { grid-row: 3; width: min(720px, 100%); background: #fff3dc; color: #5b2a10; border-radius: 26px; padding: 24px; display: grid; gap: 22px; justify-items: center; font-size: 25px; font-weight: 600; }
+.credit { position: absolute; bottom: 2px; right: 8px; font-size: 10px; opacity: .6; }
+.zen { grid-row: 1; width: clamp(230px, 38vmin, 340px); }
+.route { height: 100%; position: relative; overflow: hidden; background: linear-gradient(#ffc87a, #ff9f8a 68%, #59505c 68%); }
+.enseigne { position: absolute; right: 4%; bottom: 32%; width: 38vmin; height: 40vmin; display: grid; place-items: center; background: #3c3350; color: #ffd35c; font-size: 30px; font-weight: 700; border-radius: 12px 12px 0 0; padding: 20px; text-align: center; }
+.boule { position: absolute; bottom: 14%; width: 46vmin; transform-origin: 50% 60%; }
+.gym { grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; background: linear-gradient(#3f3659 72%, #28223a 72%); }
+.chrono { display: inline-block; margin-top: 10px; font-size: 62px; line-height: 1; opacity: .5; }
+.chrono[data-actif="true"] { opacity: 1; color: #ffd35c; }
+.agres { position: relative; min-height: 0; height: 100%; width: min(640px, 100%); display: grid; justify-items: center; align-items: end; }
+.sportive { height: 88%; min-height: 0; transform-origin: 50% 62%; }
+.sportive svg { height: 100%; max-width: 86vw; }
+.agres i { position: absolute; pointer-events: none; }
+.agres[data-exo="tractions"] i { top: 24%; left: 6%; right: 6%; height: 14px; border-radius: 9px; background: #c5ccd6; box-shadow: 0 4px 0 #7d8694; }
+.agres[data-exo="pompes"] i { bottom: 0; left: 0; right: 0; height: 18px; border-radius: 9px; background: #58c4b8; }
+.agres[data-exo="pompes"] .sportive { height: 74%; }
+.agres[data-exo="tapis"] i { bottom: -6px; left: 14%; right: 14%; height: 24px; border-radius: 12px; border: 5px solid #8c93a5; background: repeating-linear-gradient(90deg, #1b1826 0 26px, #4a4560 26px 32px); }
+.agres[data-exo="tapis"][data-actif="true"] i { animation: tapis .25s linear infinite; }
+@keyframes tapis { to { background-position: -32px 0; } }
+.effort { width: min(440px, 88%); padding: 30px; font-size: 38px; touch-action: none; }
+.effort:active { transform: scale(.95); }

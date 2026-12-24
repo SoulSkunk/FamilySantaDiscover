@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overscroll-behavior: none; }
+body {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Éléments de décor qui défilent (components/Decor.js) */
+.flotteur {
+  position: absolute; left: var(--x); font-size: var(--t); opacity: .55;
+  animation: var(--anim) var(--d) linear var(--r) infinite; will-change: transform;
+}
+@keyframes tombe { from { transform: translate(0, -15vh) rotate(-20deg); } to { transform: translate(6vw, 115vh) rotate(200deg); } }
+@keyframes monte { from { transform: translate(0, 115vh) rotate(12deg); } to { transform: translate(-5vw, -15vh) rotate(-14deg); } }
+@keyframes traverse { from { transform: translate(-130vw, var(--y)) rotate(0); } to { transform: translate(110vw, var(--y)) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flotteur { animation: none; display: none; } }

@@ -1,23 +1,36 @@
-/* Style provisoire de la page de Quentin */
-.page {
-  min-height: 100dvh;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
-  text-align: center;
-}
-.page h1, .page p { width: 100%; margin: 0; }
-.bouton {
-  padding: 18px 32px;
-  font-size: 1.2rem;
-  color: #111;
-  background: #fff;
-  border: 2px solid #111;
-  border-radius: 12px;
-  text-decoration: none;
-  cursor: pointer;
-}
+.page { color: #fff; font-family: var(--texte), system-ui, sans-serif; background: repeating-conic-gradient(from 0deg at 50% 45%, #1f7bff 0 10deg, #2f8dff 10deg 20deg); }
+.titre { font: 400 clamp(60px, 12vmin, 108px)/.95 var(--titre), sans-serif; max-width: 900px; -webkit-text-stroke: 10px #0a1f52; paint-order: stroke fill; text-shadow: 0 8px 0 #0a1f52; }
+.texte { font-size: clamp(21px, 3vmin, 26px); line-height: 1.45; font-weight: 700; max-width: 680px; display: grid; gap: 12px; background: #0a1f52; padding: 26px 32px; border-radius: 22px; }
+.reveil { position: relative; margin-top: .3em; font-size: clamp(110px, 19vmin, 170px); line-height: 1; }
+.reveil span:first-child { position: absolute; left: 26%; top: -34%; font-size: .72em; animation: picore 1.5s ease-in-out infinite; }
+.reveil span:last-child { position: relative; }
+@keyframes picore { 50% { transform: translateY(-14%) rotate(-12deg); } }
+.bouton { border: 5px solid #0a1f52; border-radius: 18px; padding: 18px 34px; font: 400 28px/1 var(--titre), sans-serif; color: #0a1f52; background: linear-gradient(#ffe169 50%, #ffc21f 50%); box-shadow: 0 8px 0 #0a1f52; }
+.bouton:active { transform: translateY(5px); box-shadow: 0 3px 0 #0a1f52; }
+.victoire { font: 400 clamp(90px, 19vmin, 180px)/1 var(--titre), sans-serif; color: #ffcf3f; -webkit-text-stroke: 14px #0a1f52; paint-order: stroke fill; }
+.carte { max-width: 700px; padding: clamp(32px, 6vmin, 56px); background: #fff; color: #0a1f52; border: 7px solid #0a1f52; border-radius: 30px; box-shadow: 0 14px 0 #0a1f52; font-size: clamp(24px, 3.4vmin, 31px); font-weight: 800; line-height: 1.4; display: grid; gap: 18px; }
+.carte h2 { font: 400 clamp(42px, 6.6vmin, 58px)/1 var(--titre), sans-serif; color: #1f7bff; }
+.blague { position: absolute; padding: 12px 22px; background: #fff; color: #0a1f52; font-weight: 900; font-size: 20px; border-radius: 20px 20px 20px 4px; animation: blague 15s infinite; opacity: 0; }
+.blague[data-n="1"] { top: 9%; right: 5%; }
+.blague[data-n="2"] { bottom: 7%; left: 5%; animation-delay: 5s; }
+.blague[data-n="3"] { bottom: 9%; right: 5%; animation-delay: 10s; }
+@keyframes blague { 0% { opacity: 0; transform: scale(.4); } 3%, 26% { opacity: 1; transform: none; } 30%, 100% { opacity: 0; transform: scale(.8); } }
+
+.jeu { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: max(18px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom)); text-align: center; }
+.jeu h2 { font: 400 clamp(36px, 6vmin, 54px)/1 var(--titre), sans-serif; }
+.jeu header p { font-size: 20px; font-weight: 700; margin-top: 8px; }
+.grille { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 14px; min-height: 0; }
+@media (orientation: landscape) { .grille { grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); } }
+.case { position: relative; border-radius: 22px; background: #0a1f5266; min-height: 0; }
+.flash { position: relative; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 4px; padding: 12px; background: #fff; color: #0a1f52; border: 6px solid #0a1f52; border-radius: 22px; touch-action: none; cursor: grab; transition: background-color .3s, border-color .3s; }
+.flash[data-etat="vert"] { background: #c9f7c5; border-color: #1f9d3f; cursor: default; }
+.flash[data-etat="rouge"] { background: #ffd3cd; border-color: #e02d3c; }
+.flash b { position: absolute; top: 8px; left: 12px; font: 400 22px/1 var(--titre); opacity: .45; }
+.flash span { font-size: clamp(54px, 9.5vmin, 84px); line-height: 1; height: 100%; display: grid; place-items: center; min-height: 0; }
+.flash span[data-long="true"] { font-size: clamp(32px, 5vmin, 46px); max-width: 5em; }
+.flash svg { height: 100%; max-width: 100%; min-height: 0; }
+.flash small { font-size: 18px; font-weight: 900; line-height: 1.1; }
+.valide { display: grid; place-content: center; justify-items: center; gap: 14px; }
+.valide .bouton { padding: 18px 20px; font-size: 26px; }
+.indice { border: 0; border-radius: 99px; background: #0a1f52; color: #fff; font-weight: 800; font-size: 18px; padding: 13px 22px; }
+.score { font-weight: 900; font-size: 20px; }

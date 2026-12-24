@@ -8,6 +8,8 @@
     "qr": "node scripts/qr.mjs"
   },
   "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "motion": "^15.0.3",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

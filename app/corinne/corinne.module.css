@@ -1,23 +1,51 @@
-/* Style provisoire de la page de Corinne */
-.page {
-  min-height: 100dvh;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
-  text-align: center;
-}
-.page h1, .page p { width: 100%; margin: 0; }
-.bouton {
-  padding: 18px 32px;
-  font-size: 1.2rem;
-  color: #111;
-  background: #fff;
-  border: 2px solid #111;
-  border-radius: 12px;
-  text-decoration: none;
-  cursor: pointer;
-}
+.page { color: #4b3222; background: radial-gradient(circle at 50% 30%, #fbf2e2, #ecd9bb 70%, #dcc09a); font-family: var(--texte), Georgia, serif; }
+.titre { font: 400 clamp(68px, 13vmin, 116px)/1.05 var(--titre), cursive; color: #7a4a28; }
+.texte { font-size: clamp(23px, 3.3vmin, 29px); line-height: 1.4; font-weight: 500; max-width: 640px; }
+.portrait { width: clamp(180px, 28vmin, 260px); }
+.portrait svg { display: block; width: 100%; }
+.bouton { border: 0; border-radius: 99px; padding: 20px 40px; font-size: 25px; font-weight: 700; color: #fff8ec; background: #8a5732; box-shadow: 0 7px 0 #5e381d; }
+.bouton:active { transform: translateY(4px); box-shadow: 0 3px 0 #5e381d; }
+.victoire { font: 400 clamp(100px, 22vmin, 190px)/1.1 var(--titre), cursive; color: #8a5732; padding: 0 .2em; }
+.carte { background: #fffaf0; border-radius: 10px; padding: clamp(32px, 6vmin, 60px); max-width: 720px; font-size: clamp(24px, 3.4vmin, 30px); line-height: 1.45; box-shadow: 0 20px 50px #6b43223d, inset 0 0 0 10px #fffaf0, inset 0 0 0 11px #cda87c; display: grid; gap: 18px; }
+.carte h2 { font: 400 66px/1 var(--titre), cursive; color: #8a5732; }
+
+/* Le courant d'air : petit clin d'œil au cadeau */
+.vent { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.vent i { position: absolute; left: 0; width: 38vw; height: 3px; border-radius: 9px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: souffle 5s ease-in infinite; }
+.vent i:nth-child(1) { top: 18%; } .vent i:nth-child(2) { top: 41%; animation-delay: 1.3s; width: 26vw; }
+.vent i:nth-child(3) { top: 67%; animation-delay: 2.4s; } .vent i:nth-child(4) { top: 86%; animation-delay: 3.4s; width: 24vw; }
+@keyframes souffle { from { transform: translateX(-40vw); } 60%, to { transform: translateX(110vw) scaleX(.3); } }
+
+/* ---- Jeu ---- */
+.appart { position: relative; height: 100%; overflow: hidden; background: repeating-linear-gradient(90deg, #ead7b8 0 60px, #e5d0ad 60px 120px) 0 0/100% 52% no-repeat, linear-gradient(#8a623f, #8a623f) 0 52%/100% 12px no-repeat, repeating-linear-gradient(90deg, #c39a6d 0 118px, #b48a5d 118px 120px); }
+.appart[data-dehors="true"] { background: linear-gradient(#a9cfe0, #eaf4f2 55%, #fff 55%, #e6eef0); }
+.appart[data-dehors="true"] .fenetre, .appart[data-dehors="true"] .cadre { display: none; }
+.fenetre { position: absolute; left: 62%; top: 13%; width: 20vmin; height: 24vmin; display: grid; place-items: center; font-size: 7vmin; color: #fff; background: linear-gradient(90deg, transparent 48%, #fff7e8 48% 52%, transparent 52%), #8fb6c8; border: 10px solid #fff7e8; border-radius: 6px; }
+.cadre { position: absolute; left: 32%; top: 15%; width: 14vmin; height: 14vmin; display: grid; place-items: center; font-size: 8vmin; background: #f7ecd8; border: 8px solid #7a5636; }
+.consigne { position: absolute; z-index: 6; top: max(18px, env(safe-area-inset-top)); left: 24px; right: 24px; margin: auto; width: fit-content; background: #fffaf0; border-radius: 99px; padding: 14px 30px; font-size: 25px; font-weight: 700; text-align: center; box-shadow: 0 6px 18px #0002; }
+.centre { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 34px; padding: 24px 24px 22vh; }
+.cri { background: #fff; border-radius: 40px; padding: 36px 48px; font-size: clamp(36px, 6.4vmin, 58px); line-height: 1.1; font-weight: 700; text-align: center; max-width: 680px; box-shadow: 0 16px 40px #0003; }
+.caca { position: absolute; font-size: clamp(66px, 10.5vmin, 92px); line-height: 1; transform: translate(-50%, -50%); }
+.caca span { display: block; }
+.caca[data-propre="true"] span { opacity: 1 !important; transform: none !important; animation: brille .9s forwards; }
+@keyframes brille { to { opacity: 0; scale: 1.6; } }
+.frotte { position: absolute; inset: 0; z-index: 3; touch-action: none; }
+.eponge { position: absolute; left: 0; top: 0; font-size: 80px; opacity: 0; pointer-events: none; }
+.rang { position: absolute; inset: auto 0 9%; display: flex; justify-content: center; gap: 2vw; }
+.chien { position: relative; width: 28vw; max-width: 300px; padding: 0; border: 0; background: none; }
+.chien svg { width: 100%; display: block; }
+.miettes { position: absolute; right: 2%; bottom: 0; font-size: 42px; font-style: normal; }
+.bulle { position: absolute; z-index: 5; left: 50%; bottom: 100%; width: max-content; max-width: 250px; background: #fff; border-radius: 22px; padding: 14px 20px; font-size: 23px; font-weight: 700; box-shadow: 0 6px 18px #0003; transform: translateX(-50%); }
+.cachette { position: absolute; width: clamp(180px, 27vmin, 250px); padding: 0; border: 0; background: none; }
+.cachette > svg { position: relative; display: block; width: 100%; }
+.cachette .bulle { bottom: 42%; }
+.cache { position: absolute; left: 22%; top: 24%; width: 56%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.cache svg { display: block; width: 100%; }
+.cache[data-sorti="false"] { animation: guette 3.2s infinite; }
+.cache[data-sorti="true"] { transform: translateY(-62%); }
+@keyframes guette { 0%, 70%, 100% { transform: none; } 78%, 88% { transform: translateY(-32%); } }
+.balade { position: absolute; bottom: 14%; left: 0; display: flex; align-items: flex-end; gap: 12px; }
+.balade > div { width: 17vmin; }
+.balade svg { display: block; width: 100%; }
+.balade .laisses { position: absolute; inset: 0; height: 100%; }
+.maman { font-size: 32vmin; line-height: 1; }

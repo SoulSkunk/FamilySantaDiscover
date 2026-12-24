@@ -1,23 +1,30 @@
-/* Style provisoire de la page de Lilou */
-.page {
-  min-height: 100dvh;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
-  text-align: center;
-}
-.page h1, .page p { width: 100%; margin: 0; }
-.bouton {
-  padding: 18px 32px;
-  font-size: 1.2rem;
-  color: #111;
-  background: #fff;
-  border: 2px solid #111;
-  border-radius: 12px;
-  text-decoration: none;
-  cursor: pointer;
-}
+.page { color: #6b1f3f; font-family: var(--texte), system-ui, sans-serif; background: radial-gradient(circle at 50% 35%, #fff3f7, #ffd9e6 60%, #ffc2d7); }
+.page[data-phase="victoire"] { background: radial-gradient(circle at 50% 110%, #7a1f45, #2a1033 70%); }
+.titre { font: 400 clamp(76px, 14vmin, 128px)/1.1 var(--titre), cursive; color: #e0437c; }
+.hanzi { font-family: var(--chinois), "Kaiti SC", serif; font-weight: 400; color: #d3203f; }
+.titre .hanzi { display: block; font-size: .72em; }
+.hangeul { font: 400 2em/1 var(--coreen), sans-serif; color: #d3203f; }
+.texte { font-size: clamp(22px, 3.1vmin, 27px); line-height: 1.45; font-weight: 600; max-width: 560px; }
+.minou { width: clamp(190px, 30vmin, 280px); animation: balance 3.4s ease-in-out infinite; }
+@keyframes balance { 50% { transform: rotate(6deg); } }
+.bouton { position: relative; border: 5px solid #fff; border-radius: 99px; padding: 20px 42px; font-size: 25px; font-weight: 700; color: #fff; background: #e0437c; box-shadow: 0 9px 22px #e0437c66; }
+.bouton::before, .bouton::after { content: ""; position: absolute; z-index: -1; top: -20px; width: 38px; height: 38px; background: #e0437c; border: 5px solid #fff; border-radius: 9px 5px; }
+.bouton::before { left: 26px; transform: rotate(38deg) skew(-14deg, -14deg); } .bouton::after { right: 26px; transform: rotate(52deg) skew(-14deg, -14deg); }
+.victoire .hanzi { font-size: clamp(180px, 40vmin, 340px); line-height: 1.1; color: #ffc83d; }
+.carte { max-width: 720px; background: #fff; border-radius: 38px; padding: clamp(32px, 6vmin, 56px); font-size: clamp(23px, 3.3vmin, 30px); font-weight: 600; line-height: 1.5; display: grid; gap: 18px; justify-items: center; box-shadow: 0 24px 60px #e0437c38; }
+.carte h2 { font: 400 clamp(46px, 7vmin, 62px)/1.15 var(--titre), cursive; color: #e0437c; }
+.carte .hanzi { font-size: 2em; line-height: 1; white-space: nowrap; }
+.cerisier { width: 100%; }
+
+.bienvenue { height: 100%; display: grid; place-content: center; justify-items: center; gap: 54px; padding: 30px; text-align: center; background: radial-gradient(circle, #56203f, #1f0b1c); color: #ffd9e6; font: 400 clamp(42px, 7vmin, 66px)/1.35 var(--titre), cursive; }
+.bienvenue b { color: #ff5c78; font-weight: 400; }
+.bienvenue .bouton { font-family: var(--texte); }
+.jeu { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom)); justify-items: center; }
+.jeu header { display: flex; align-items: center; gap: 18px; } .jeu header svg { width: 76px; }
+.jeu h2 { font: 400 clamp(32px, 5.2vmin, 46px)/1.1 var(--titre), cursive; color: #e0437c; } .jeu header p { font-weight: 700; font-size: 19px; }
+/* Carré, le plus grand possible dans la place restante */
+.tableau { position: relative; aspect-ratio: 1; height: 100%; max-width: calc(100vw - 36px); max-height: calc(100vw - 36px); align-self: center; border-radius: 22px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 14px 40px #e0437c44; }
+.tableau svg { display: block; width: 100%; height: 100%; }
+.rate { position: absolute; transform: translate(-50%, -50%); font: 400 40px/1 var(--chinois), serif; color: #e8203f; pointer-events: none; animation: rate .9s forwards; }
+@keyframes rate { to { opacity: 0; transform: translate(-50%, -150%); } }
+.aide { font-size: 21px; font-weight: 700; min-height: 1.4em; }
