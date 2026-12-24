@@ -1,141 +1,202 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Chihuahua from "../../components/Chihuahua";
+import { aboyer } from "../../lib/aboie";
 import { jouer } from "../../lib/son";
+import Balade from "./Balade";
 import s from "./corinne.module.css";
+import Meuble, { NOMS_MEUBLES } from "./Meubles";
 
 const CHIENS = {
   noir: { poil: "#35302f", clair: "#b98a5e", ombre: "#231f1e" },
   marron: { poil: "#a8693a", clair: "#ecd0a8", ombre: "#85502a" },
   gris: { poil: "#f4efe8", clair: "#ffffff", ombre: "#c4bdb5", taches: "#a29c98" },
 };
+const NOMS = Object.keys(CHIENS);
 const CACAS = [[14, 66], [33, 84], [48, 64], [63, 86], [78, 68], [90, 88]];
-const RAYON = 75; // distance (px) à laquelle l'éponge nettoie
+const RAYON = 75; // distance (px) à laquelle on touche un caca
 const FROTTAGE = 330; // distance (px) à frotter pour enlever un caca
+const PSHITS = 2; // coups de désinfectant avant de pouvoir frotter
 
-const CACHETTES = [
-  { id: "rideau", x: 17, y: 30, chien: null },
-  { id: "canape", x: 47, y: 47, chien: "noir" },
-  { id: "plante", x: 84, y: 42, chien: null },
-  { id: "carton", x: 17, y: 78, chien: "gris" },
-  { id: "panier", x: 51, y: 83, chien: null },
-  { id: "sapin", x: 82, y: 78, chien: "marron" },
-];
-
-function Meuble({ id }) {
-  const dessins = {
-    rideau: <><rect x="10" y="4" width="180" height="9" rx="4" fill="#7a5636" /><path d="M18 12 h70 q-8 90 4 182 h-80 q12 -90 6 -182z" fill="#c98d6b" /><path d="M182 12 h-70 q8 90 -4 182 h80 q-12 -90 -6 -182z" fill="#c98d6b" /><path d="M38 14v178M62 14v178M138 14v178M162 14v178" stroke="#a96f50" strokeWidth="4" /></>,
-    canape: <><rect x="12" y="50" width="176" height="90" rx="26" fill="#a87f59" /><rect x="0" y="86" width="40" height="80" rx="18" fill="#8f6946" /><rect x="160" y="86" width="40" height="80" rx="18" fill="#8f6946" /><rect x="34" y="104" width="132" height="54" rx="12" fill="#c09670" /><path d="M100 106v50" stroke="#9c754f" strokeWidth="3" /><path d="M24 164v18M176 164v18" stroke="#5a3d25" strokeWidth="9" /></>,
-    plante: <><path d="M100 140 Q30 110 34 40 Q86 66 100 140Q86 50 104 8 Q128 60 100 140 Q118 60 168 44 Q168 112 100 140" fill="#6f8b5b" /><path d="M100 140Q60 90 44 56M100 140Q104 70 104 24M100 140Q134 88 158 58" stroke="#506b40" strokeWidth="3" fill="none" /><path d="M62 134h76l-12 60h-52z" fill="#c27a4e" /></>,
-    carton: <><path d="M20 70h160v118h-160z" fill="#cda06b" /><path d="M20 70l-18 34 18 8zM180 70l18 34 -18 8z" fill="#b5854f" /><path d="M88 70h24v118h-24z" fill="#e2c493" /></>,
-    panier: <><ellipse cx="100" cy="126" rx="92" ry="46" fill="#8a5f3b" /><ellipse cx="100" cy="112" rx="78" ry="32" fill="#f0dfc4" /><path d="M10 128q90 70 180 0v18q-90 72 -180 0z" fill="#74502f" /></>,
-    sapin: <><path d="M90 160h20v34h-20z" fill="#6b4327" /><path d="M100 4l46 62h-24l40 50h-28l42 52H24l42 -52H38l40 -50H54z" fill="#3f6b4a" /><g fill="#d9a441"><circle cx="86" cy="60" r="7" /><circle cx="122" cy="98" r="7" /><circle cx="70" cy="140" r="7" /></g><g fill="#b3262e"><circle cx="112" cy="50" r="7" /><circle cx="80" cy="102" r="7" /><circle cx="132" cy="146" r="7" /></g></>,
-  };
-  return <svg viewBox="0 0 200 200">{dessins[id]}</svg>;
-}
-
-function Nettoyage({ suite }) {
+function Nettoyage({ suite, dire }) {
   const zone = useRef(null);
-  const eponge = useRef(null);
-  const dernier = useRef(null);
+  const main = useRef(null);
+  const geste = useRef(null); // { x, y, mode } du doigt en cours
   const sonA = useRef(0);
-  const [progres, setProgres] = useState(CACAS.map(() => 0));
-  const fini = progres.every((p) => p >= 1);
+  const [cacas, setCacas] = useState(CACAS.map(() => ({ pshit: 0, frotte: 0 })));
+  const [outil, setOutil] = useState(null);
+  const propres = cacas.filter((c) => c.frotte >= 1).length;
+  const fini = propres === CACAS.length;
 
   useEffect(() => {
     if (!fini) return;
-    jouer("bon");
+    aboyer();
     const t = setTimeout(suite, 1100);
     return () => clearTimeout(t);
   }, [fini, suite]);
 
-  function frotter(ev) {
+  function position(ev) {
     const r = zone.current.getBoundingClientRect();
     const x = ev.clientX - r.left;
     const y = ev.clientY - r.top;
-    eponge.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-    eponge.current.style.opacity = 1;
-    if (!dernier.current) { dernier.current = { x, y }; return; }
-    const d = Math.min(120, Math.hypot(x - dernier.current.x, y - dernier.current.y));
-    dernier.current = { x, y };
-    if (!d) return;
-    setProgres((ps) => {
-      let change = false;
-      const n = ps.map((p, i) => {
-        const [cx, cy] = CACAS[i];
-        if (p >= 1 || Math.hypot(x - (cx / 100) * r.width, y - (cy / 100) * r.height) > RAYON) return p;
-        change = true;
-        return Math.min(1, p + d / FROTTAGE);
-      });
-      return change ? n : ps;
-    });
+    main.current.style.transform = `translate(${x}px, ${y}px)`;
+    const i = CACAS.findIndex(([cx, cy], k) => cacas[k].frotte < 1 && Math.hypot(x - (cx / 100) * r.width, y - (cy / 100) * r.height) < RAYON);
+    return { x, y, i };
+  }
+  function poser(ev) {
+    const { x, y, i } = position(ev);
+    const sec = i >= 0 && cacas[i].pshit < PSHITS;
+    geste.current = { x, y, mode: sec ? "pshit" : "sopalin" };
+    setOutil(sec ? "pshit" : "sopalin");
+    if (!sec) return;
+    jouer("pshit");
+    const n = cacas[i].pshit + 1;
+    setCacas((l) => l.map((c, k) => (k === i ? { ...c, pshit: n } : c)));
+    dire(n < PSHITS ? "Encore un petit pshit !" : "Maintenant, frotte avec le sopalin !");
+  }
+  function bouger(ev) {
+    const g = geste.current;
+    if (!g) return;
+    const { x, y, i } = position(ev);
+    const d = Math.min(120, Math.hypot(x - g.x, y - g.y));
+    g.x = x;
+    g.y = y;
+    if (g.mode !== "sopalin" || i < 0 || !d) return;
+    if (cacas[i].pshit < PSHITS) { dire("Beurk ! D'abord le désinfectant."); return; }
+    setCacas((l) => l.map((c, k) => (k === i ? { ...c, frotte: Math.min(1, c.frotte + d / FROTTAGE) } : c)));
     if (ev.timeStamp - sonA.current > 130) { sonA.current = ev.timeStamp; jouer("frotte"); }
   }
+  const lever = () => { geste.current = null; };
 
   return (
-    <div ref={zone} className={s.frotte}
-      onPointerDown={(e) => { dernier.current = null; frotter(e); }}
-      onPointerMove={(e) => { if (e.buttons || e.pointerType === "touch") frotter(e); }}
-      onPointerUp={() => { dernier.current = null; }}>
-      {CACAS.map(([x, y], i) => (
-        <div key={i} className={s.caca} data-propre={progres[i] >= 1} style={{ left: `${x}%`, top: `${y}%` }}>
-          <span style={{ opacity: 1 - progres[i] * 0.85, transform: `scale(${1 - progres[i] * 0.5})` }}>{progres[i] >= 1 ? "✨" : "💩"}</span>
-        </div>
-      ))}
-      <div ref={eponge} className={s.eponge}>🧽</div>
+    <div ref={zone} className={s.frotte} onPointerDown={poser} onPointerMove={bouger} onPointerUp={lever} onPointerCancel={lever}>
+      {CACAS.map(([x, y], i) => {
+        const { pshit, frotte } = cacas[i];
+        return (
+          <div key={i} className={s.caca} data-propre={frotte >= 1} style={{ left: `${x}%`, top: `${y}%` }}>
+            {pshit > 0 && frotte < 1 && <i className={s.mousse} style={{ opacity: (pshit / PSHITS) * (1 - frotte * 0.6) }}>🫧</i>}
+            <span style={{ opacity: 1 - frotte * 0.85, transform: `scale(${1 - frotte * 0.5})` }}>{frotte >= 1 ? "✨" : "💩"}</span>
+          </div>
+        );
+      })}
+      <div ref={main} className={s.outil} data-visible={!!outil}>
+        {outil === "pshit" ? (
+          <svg key={cacas.map((c) => c.pshit).join("")} className={s.flacon} viewBox="0 0 160 170">
+            <g className={s.jet} fill="#9fd8ea"><circle cx="16" cy="30" r="6" /><circle cx="4" cy="44" r="5" /><circle cx="24" cy="50" r="7" /><circle cx="8" cy="64" r="6" /><circle cx="28" cy="68" r="4" /></g>
+            <path d="M48 26h48q18 0 20 20v14H78V46H48z" fill="#b3262e" /><path d="M62 46q-2 22 -14 26" stroke="#7d1a20" strokeWidth="9" fill="none" strokeLinecap="round" />
+            <path d="M80 60h34q26 22 26 48v46q0 12 -12 12H70q-12 0 -12 -12v-46q0 -26 22 -48z" fill="#d6eef5" /><path d="M58 108h82v36H58z" fill="#3f9b8c" /><text x="99" y="132" textAnchor="middle" fontSize="17" fontWeight="700" fill="#fff">PROPRE</text>
+          </svg>
+        ) : (
+          <svg className={s.sopalin} viewBox="0 0 140 140">
+            <path d="M14 20 Q40 8 70 16 T126 14 Q134 44 126 70 T128 124 Q98 134 70 126 T16 128 Q8 98 16 70 T14 20z" fill="#fffdf8" stroke="#e3dccf" strokeWidth="3" />
+            <g fill="none" stroke="#e9e1d3" strokeWidth="3"><path d="M20 48q50 10 104 0M20 94q50 10 104 0M50 18q8 52 0 106M94 16q8 52 0 108" /></g>
+            <path d="M44 62q12 -22 34 -10t24 18q-6 26 -32 22t-26 -30z" fill="#7a4a28" opacity={(propres / CACAS.length) * 0.75} />
+          </svg>
+        )}
+      </div>
     </div>
   );
+}
+
+/* ---- Cache-cache ---- */
+const FUITE = 3; // les chiens changent de cachette toutes les 3 erreurs
+const RATES = ["Personne ici…", "Juste un vieux jouet.", "Une chaussette ?!", "Des croquettes. Mais pas de chien.", "Raté !", "Rien… à part des poils."];
+const EVASIONS = 1; // le premier chien trouvé file entre les doigts
+
+const auHasard = (l) => l[Math.floor(Math.random() * l.length)];
+function placer(noms, interdits = []) {
+  const libres = NOMS_MEUBLES.filter((m) => !interdits.includes(m)).sort(() => Math.random() - 0.5);
+  return Object.fromEntries(noms.map((n, i) => [n, libres[i]]));
+}
+
+function CacheCache({ suite, dire }) {
+  const [ou, setOu] = useState(() => placer(NOMS)); // chien -> meuble
+  const [trouves, setTrouves] = useState([]);
+  const [ouvert, setOuvert] = useState(null); // { id, texte?, chien?, fuit? }
+  const [fremit, setFremit] = useState(null);
+  const erreurs = useRef(0);
+  const evasions = useRef(0);
+  const minuteur = useRef(null);
+  useEffect(() => () => clearTimeout(minuteur.current), []);
+
+  useEffect(() => { dire(`Oups, ils se sont cachés ! Trouve-les pour les sortir\u00a0: ${trouves.length} / 3`); }, [trouves.length, dire]);
+  useEffect(() => {
+    if (trouves.length < 3) return;
+    const t = setTimeout(suite, 1500);
+    return () => clearTimeout(t);
+  }, [trouves.length, suite]);
+
+  // Seul indice : de temps en temps, une cachette occupée frémit un court instant.
+  useEffect(() => {
+    let fin;
+    const t = setInterval(() => {
+      const reste = NOMS.filter((n) => !trouves.includes(n));
+      if (!reste.length) return;
+      setFremit(ou[auHasard(reste)]);
+      fin = setTimeout(() => setFremit(null), 450);
+    }, 4200);
+    return () => { clearInterval(t); clearTimeout(fin); };
+  }, [ou, trouves]);
+
+  function fouiller(id) {
+    if (ouvert || trouves.some((n) => ou[n] === id)) return;
+    aboyer();
+    const chien = NOMS.find((n) => ou[n] === id);
+    const caches = NOMS.filter((n) => !trouves.includes(n));
+    const pris = trouves.map((n) => ou[n]);
+    if (chien && evasions.current < EVASIONS) {
+      evasions.current += 1;
+      setOuvert({ id, chien, fuit: true, texte: "Il s'est échappé !" });
+      minuteur.current = setTimeout(() => { setOu((o) => ({ ...o, ...placer(caches, [...pris, id]) })); setOuvert(null); }, 1300);
+    } else if (chien) {
+      setTrouves([...trouves, chien]);
+    } else {
+      erreurs.current += 1;
+      const bougent = erreurs.current % FUITE === 0;
+      setOuvert({ id, texte: bougent ? "Des petites pattes… Ils ont bougé !" : auHasard(RATES) });
+      minuteur.current = setTimeout(() => { if (bougent) setOu((o) => ({ ...o, ...placer(caches, pris) })); setOuvert(null); }, bougent ? 1500 : 850);
+    }
+  }
+
+  return NOMS_MEUBLES.map((id, i) => {
+    const trouve = trouves.find((n) => ou[n] === id);
+    const ici = ouvert?.id === id ? ouvert : null;
+    const chien = trouve ?? ici?.chien;
+    return (
+      <motion.button key={id} aria-label={`Regarder : ${id}`} data-chien={NOMS.find((n) => ou[n] === id) ?? ""} className={s.cachette}
+        style={{ left: `${13 + (i % 4) * 24.6}%`, top: `${43 + Math.floor(i / 4) * 21.5}%`, zIndex: ici ? 5 : 2 }} onClick={() => fouiller(id)}
+        initial={{ opacity: 0, x: "-50%", y: "-50%" }} animate={{ opacity: 1, x: "-50%", y: "-50%", rotate: ici ? [0, -7, 7, -3, 0] : fremit === id ? [0, 2.5, -2.5, 0] : 0 }} transition={{ duration: 0.35 }}>
+        {chien && <span className={s.cache} data-fuit={!!ici?.fuit}><Chihuahua {...CHIENS[chien]} /></span>}
+        <Meuble id={id} />
+        {ici?.texte && <span className={s.bulle}>{ici.texte}</span>}
+      </motion.button>
+    );
+  });
 }
 
 export default function JeuCorinne({ gagner }) {
   const [phase, setPhase] = useState("facoco");
   const [gronde, setGronde] = useState(0);
   const [bulle, setBulle] = useState(null);
-  const [ouvertes, setOuvertes] = useState([]);
-  const versDispute = useRef(() => setPhase("dispute")).current;
+  const [consigne, setConsigne] = useState("");
+  const versDispute = useCallback(() => { setConsigne("Un des enfants a mangé son caca, dispute le bon !"); setPhase("dispute"); }, []);
+  const versBalade = useCallback(() => { setConsigne("Allez, tout le monde dehors !"); setPhase("balade"); }, []);
 
   useEffect(() => (phase === "facoco" ? jouer("corinne-facoco") : undefined), [phase]);
 
-  const trouves = CACHETTES.filter((c) => c.chien && ouvertes.includes(c.id)).length;
-  useEffect(() => {
-    if (trouves < 3) return;
-    const t = setTimeout(() => setPhase("balade"), 1300);
-    return () => clearTimeout(t);
-  }, [trouves]);
-  useEffect(() => {
-    if (phase !== "balade") return;
-    const stop = jouer("aboie");
-    const t = setTimeout(gagner, 5200);
-    return () => { clearTimeout(t); stop(); };
-  }, [phase, gagner]);
-
   function disputer(nom) {
     if (gronde >= 3) return;
-    if (nom !== "marron") { jouer("couine"); setBulle({ nom, texte: "C'est pas moi !" }); return; }
+    aboyer();
+    if (nom !== "marron") { setBulle({ nom, texte: "C'est pas moi !" }); return; }
     const n = gronde + 1;
     setGronde(n);
-    jouer(n < 3 ? "aboie" : "couine");
     setBulle({ nom, texte: ["Mmh ? J'ai rien mangé…", "Bon… juste un petit bout.", "Pardon maman 🥺"][n - 1] });
     if (n === 3) setTimeout(() => { setBulle(null); setPhase("cache"); }, 1900);
   }
 
-  function fouiller(c) {
-    if (ouvertes.includes(c.id)) return;
-    setOuvertes([...ouvertes, c.id]);
-    jouer(c.chien ? "aboie" : "vent");
-  }
-
-  const consigne = {
-    facoco: "",
-    nettoyage: "Frotte avec ton doigt pour tout nettoyer !",
-    dispute: "Un des trois a mangé son caca… Dispute le marron !",
-    cache: `Oups, ils se sont cachés ! Trouve-les pour les sortir : ${trouves} / 3`,
-    balade: "Allez, tout le monde dehors !",
-  }[phase];
-
   return (
-    <div className={s.appart} data-dehors={phase === "balade"}>
+    <div className={s.appart} data-phase={phase}>
       <div className={s.fenetre}>❄</div>
       <div className={s.cadre}>🐕</div>
       {consigne && <motion.p key={phase} className={s.consigne} initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{consigne}</motion.p>}
@@ -147,46 +208,25 @@ export default function JeuCorinne({ gagner }) {
             <motion.p className={s.cri} initial={{ scale: 0 }} animate={{ scale: [0, 1.15, 1], rotate: [0, -3, 2, 0] }} transition={{ duration: 0.6 }}>
               Facoco, ils ont fait caca les chiens !
             </motion.p>
-            <button className={s.bouton} onClick={() => { jouer("vent"); setPhase("nettoyage"); }}>J'arrive…</button>
+            <button className={s.bouton} onClick={() => { aboyer(); setConsigne("Un coup de désinfectant d'abord : touche un caca !"); setPhase("nettoyage"); }}>J'arrive…</button>
           </div>
         </>
       )}
-      {phase === "nettoyage" && <Nettoyage suite={versDispute} />}
+      {phase === "nettoyage" && <Nettoyage suite={versDispute} dire={setConsigne} />}
 
       {phase === "dispute" && (
         <div className={s.rang}>
-          {["noir", "marron", "gris"].map((nom, i) => (
+          {NOMS.map((nom, i) => (
             <motion.button key={nom} className={s.chien} aria-label={`Chien ${nom}`} onClick={() => disputer(nom)}
               initial={{ y: 200, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.12, type: "spring" }} whileTap={{ scale: 0.94 }}>
               <AnimatePresence>{bulle?.nom === nom && <motion.span key={bulle.texte} className={s.bulle} initial={{ scale: 0, x: "-50%" }} animate={{ scale: 1, x: "-50%" }} exit={{ scale: 0, x: "-50%" }}>{bulle.texte}</motion.span>}</AnimatePresence>
               <Chihuahua {...CHIENS[nom]} humeur={nom === "marron" && gronde > 0 ? "triste" : "content"} />
-              {nom === "marron" && gronde < 3 && <i className={s.miettes}>💩</i>}
             </motion.button>
           ))}
         </div>
       )}
-
-      {phase === "cache" && CACHETTES.map((c) => {
-        const ouverte = ouvertes.includes(c.id);
-        return (
-          <motion.button key={c.id} aria-label={`Regarder : ${c.id}`} className={s.cachette} style={{ left: `${c.x}%`, top: `${c.y}%` }} onClick={() => fouiller(c)}
-            initial={{ opacity: 0, x: "-50%", y: "-50%" }} animate={{ opacity: 1, x: "-50%", y: "-50%", rotate: ouverte ? [0, -6, 6, -3, 0] : 0 }}>
-            {c.chien && <span className={s.cache} data-sorti={ouverte}><Chihuahua {...CHIENS[c.chien]} /></span>}
-            <Meuble id={c.id} />
-            {ouverte && !c.chien && <span className={s.bulle}>Personne ici…</span>}
-          </motion.button>
-        );
-      })}
-
-      {phase === "balade" && (
-        <motion.div className={s.balade} initial={{ x: "-75vw" }} animate={{ x: "105vw" }} transition={{ duration: 5.4, ease: "linear" }}>
-          <svg className={s.laisses} viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M60 90 Q170 200 200 215M60 90 Q260 220 350 215M60 90 Q360 240 500 215" fill="none" stroke="#b3262e" strokeWidth="4" /></svg>
-          <span className={s.maman}>🚶‍♀️‍➡️</span>
-          {["noir", "marron", "gris"].map((n, i) => (
-            <motion.div key={n} animate={{ y: [0, -22, 0] }} transition={{ repeat: Infinity, duration: 0.42, delay: i * 0.12 }}><Chihuahua {...CHIENS[n]} /></motion.div>
-          ))}
-        </motion.div>
-      )}
+      {phase === "cache" && <CacheCache suite={versBalade} dire={setConsigne} />}
+      {phase === "balade" && <Balade chiens={NOMS.map((n) => CHIENS[n])} fin={gagner} />}
     </div>
   );
 }

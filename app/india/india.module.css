@@ -39,10 +39,8 @@
 .agres { position: relative; min-height: 0; height: 100%; width: min(640px, 100%); display: grid; justify-items: center; align-items: end; }
 .sportive { height: 88%; min-height: 0; transform-origin: 50% 62%; }
 .sportive svg { height: 100%; max-width: 86vw; }
+.agres > svg { width: 100%; height: 100%; min-height: 0; }
 .agres i { position: absolute; pointer-events: none; }
-.agres[data-exo="tractions"] i { top: 24%; left: 6%; right: 6%; height: 14px; border-radius: 9px; background: #c5ccd6; box-shadow: 0 4px 0 #7d8694; }
-.agres[data-exo="pompes"] i { bottom: 0; left: 0; right: 0; height: 18px; border-radius: 9px; background: #58c4b8; }
-.agres[data-exo="pompes"] .sportive { height: 74%; }
 .agres[data-exo="tapis"] i { bottom: -6px; left: 14%; right: 14%; height: 24px; border-radius: 12px; border: 5px solid #8c93a5; background: repeating-linear-gradient(90deg, #1b1826 0 26px, #4a4560 26px 32px); }
 .agres[data-exo="tapis"][data-actif="true"] i { animation: tapis .25s linear infinite; }
 @keyframes tapis { to { background-position: -32px 0; } }

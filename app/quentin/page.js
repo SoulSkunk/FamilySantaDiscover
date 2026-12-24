@@ -8,11 +8,11 @@ const titre = Lilita_One({ weight: "400", subsets: ["latin"], variable: "--titre
 const texte = Nunito({ subsets: ["latin"], variable: "--texte" });
 
 const intro = {
-  visuel: <div className={styles.reveil} aria-hidden><span>🐔</span><span>🛁</span></div>,
+  visuel: <div className={styles.reveil} aria-hidden><span>🐔</span><span>🛏️</span></div>,
   titre: "Quentin, réveille-toi !",
   texte: (
     <>
-      <p>Quentin se réveilla tranquillement dans une baignoire. Il n'a aucun souvenir de sa soirée d'hier, aide-le à s'en rappeler !</p>
+      <p>Quentin se réveille en panique, attaché dans un lit, sans sa dignité. Il n'a aucun souvenir de sa soirée d'hier, aide-le à s'en rappeler !</p>
       <p>Il n'a que des flashs et des bruits de la soirée. Reconstitue tous ces indices dans l'ordre pour qu'il se rappelle ce qu'il a fait !</p>
     </>
   ),

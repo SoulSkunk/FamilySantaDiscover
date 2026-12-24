@@ -5,6 +5,7 @@ import { media } from "../../lib/medias";
 import { jouer } from "../../lib/son";
 import s from "./india.module.css";
 import { India, Saucisson, Zenyatta } from "./Personnages";
+import { Pompe, Traction } from "./Sport";
 
 const MIAM = [["🍔", "Burger"], ["🫕", "Raclette"], [<Saucisson key="s" />, "Saucisson"], ["🍕", "Pizza"], ["🍟", "Frites"], ["🍫", "Chocolat"], ["🍩", "Donut"], ["🧇", "Gaufre"], ["🌭", "Hot-dog"], ["🍰", "Gâteau"], ["🧀", "Fromage"], ["🍭", "Sucette"], ["🥐", "Croissant"], ["🌮", "Tacos"]].map(([img, nom]) => ({ img, nom, bon: true }));
 const BEURK = [["🥦", "Brocoli"], ["🥕", "Carotte"], ["🥬", "Chou"], ["🥗", "Salade"], ["🍎", "Pomme"], ["🥒", "Concombre"], ["🍅", "Tomate"], ["🌱", "Graines"]].map(([img, nom]) => ({ img, nom, bon: false }));
@@ -172,11 +173,7 @@ function Sport({ suite }) {
 
   const rondeur = Math.max(0, 10 * (1 - (exo + temps / DUREE_EXO) / EXERCICES.length));
   const haut = reps % 2;
-  const pose = {
-    tractions: { y: haut ? "-16%" : "0%", rotate: 0 },
-    pompes: { y: haut ? "2%" : "14%", rotate: 78 },
-    tapis: { y: haut ? "-5%" : "0%", rotate: haut ? 5 : -5 },
-  }[e.id];
+  const humeur = fini ? "joie" : "ok";
 
   return (
     <div className={s.gym}>
@@ -186,10 +183,16 @@ function Sport({ suite }) {
         <strong className={s.chrono} data-actif={actif}>{Math.ceil(DUREE_EXO - temps)} s</strong>
       </header>
       <div className={s.agres} data-exo={e.id} data-actif={actif}>
-        <motion.div className={s.sportive} initial={false} animate={pose} transition={{ duration: 0.16 }}>
-          <India rondeur={rondeur} bras={e.id === "tapis" ? "bas" : "haut"} humeur={fini ? "joie" : "ok"} />
-        </motion.div>
-        <i />
+        {e.id === "tractions" && <Traction rondeur={rondeur} haut={!!haut} humeur={humeur} />}
+        {e.id === "pompes" && <Pompe rondeur={rondeur} haut={!haut} humeur={humeur} />}
+        {e.id === "tapis" && (
+          <>
+            <motion.div className={s.sportive} initial={false} animate={{ y: haut ? "-5%" : "0%", rotate: haut ? 5 : -5 }} transition={{ duration: 0.16 }}>
+              <India rondeur={rondeur} humeur={humeur} />
+            </motion.div>
+            <i />
+          </>
+        )}
       </div>
       <button className={`${s.bouton} ${s.effort}`} disabled={fini} onPointerDown={() => { elan.current = ELAN; setReps((r) => r + 1); jouer("effort"); }}>
         {fini ? "Bravo !" : e.ordre}

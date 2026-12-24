@@ -22,15 +22,18 @@
 .grille { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 14px; min-height: 0; }
 @media (orientation: landscape) { .grille { grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); } }
 .case { position: relative; border-radius: 22px; background: #0a1f5266; min-height: 0; }
-.flash { position: relative; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 4px; padding: 12px; background: #fff; color: #0a1f52; border: 6px solid #0a1f52; border-radius: 22px; touch-action: none; cursor: grab; transition: background-color .3s, border-color .3s; }
+.flash { position: relative; height: 100%; display: grid; place-items: center; padding: 12px; background: #fff; color: #0a1f52; border: 6px solid #0a1f52; border-radius: 22px; touch-action: none; cursor: grab; transition: background-color .3s, border-color .3s; }
 .flash[data-etat="vert"] { background: #c9f7c5; border-color: #1f9d3f; cursor: default; }
 .flash[data-etat="rouge"] { background: #ffd3cd; border-color: #e02d3c; }
 .flash b { position: absolute; top: 8px; left: 12px; font: 400 22px/1 var(--titre); opacity: .45; }
 .flash span { font-size: clamp(54px, 9.5vmin, 84px); line-height: 1; height: 100%; display: grid; place-items: center; min-height: 0; }
 .flash span[data-long="true"] { font-size: clamp(32px, 5vmin, 46px); max-width: 5em; }
 .flash svg { height: 100%; max-width: 100%; min-height: 0; }
-.flash small { font-size: 18px; font-weight: 900; line-height: 1.1; }
-.valide { display: grid; place-content: center; justify-items: center; gap: 14px; }
+.flash img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; pointer-events: none; }
+.flash[data-photo="true"] b { z-index: 1; top: 6px; left: 6px; opacity: 1; background: #fff; border-radius: 9px; padding: 5px 9px; }
+.flash[data-etat="vert"] img { filter: brightness(1.05); }
+.flash[data-etat] { border-width: 7px; }
+.valide { grid-column: span 2; display: grid; place-content: center; justify-items: center; gap: 14px; }
 .valide .bouton { padding: 18px 20px; font-size: 26px; }
 .indice { border: 0; border-radius: 99px; background: #0a1f52; color: #fff; font-weight: 800; font-size: 18px; padding: 13px 22px; }
 .score { font-weight: 900; font-size: 20px; }

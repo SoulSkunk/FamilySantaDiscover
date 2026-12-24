@@ -1,12 +1,48 @@
 import { motion } from "motion/react";
 
+const RESSORT = { type: "spring", bounce: 0.55, duration: 0.7 };
+
+function TeteAvant({ joue, humeur }) {
+  return (
+    <>
+      <motion.ellipse cx="200" cy="134" ry="62" initial={false} animate={{ rx: joue }} transition={RESSORT} fill="#fbd3b6" />
+      <path d="M200 46 C142 46 136 104 140 146 C152 128 160 100 190 82 C222 96 244 116 260 146 C264 104 258 46 200 46Z" fill="#f6d27a" />
+      <path d="M190 82 C160 100 152 128 140 146 C132 180 146 220 128 250 C104 226 118 170 124 130 M260 146 C268 180 254 220 272 250 C296 226 282 170 276 130" fill="#f6d27a" />
+      <ellipse cx="163" cy="158" rx="13" ry="8" fill="#f59a9a" opacity=".6" /><ellipse cx="237" cy="158" rx="13" ry="8" fill="#f59a9a" opacity=".6" />
+      {humeur === "joie" ? (
+        <g stroke="#3a2a22" strokeWidth="5" fill="none" strokeLinecap="round"><path d="M166 140 q12 -14 24 0" /><path d="M210 140 q12 -14 24 0" /></g>
+      ) : (
+        <g>
+          {[178, 222].map((x) => <g key={x}><ellipse cx={x} cy="138" rx="13" ry="14" fill="#fff" /><circle cx={x} cy="139" r="9.5" fill="#3f9be0" /><circle cx={x} cy="139" r="4.6" fill="#16303f" /><circle cx={x + 3} cy="135" r="3" fill="#fff" /></g>)}
+          <path d="M163 131 q14 -13 28 -2 M209 129 q14 -11 28 2" stroke="#3a2a22" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+          {humeur === "beurk" && <path d="M162 116 L190 124 M238 116 L210 124" stroke="#b98a35" strokeWidth="6" strokeLinecap="round" />}
+        </g>
+      )}
+      {humeur === "beurk" ? <path d="M184 178 q16 -14 32 0" stroke="#b0343f" strokeWidth="5" fill="none" strokeLinecap="round" />
+        : humeur === "joie" ? <path d="M180 166 h40 q-2 24 -20 24 q-18 0 -20 -24z" fill="#b0343f" />
+          : <path d="M184 170 q16 14 32 0" stroke="#d2475a" strokeWidth="6" fill="none" strokeLinecap="round" />}
+    </>
+  );
+}
+
+/** Tête et cheveux seuls, centrés en (200, 134). */
+export function Visage({ rondeur = 0, humeur = "ok" }) {
+  return (
+    <>
+      <path d="M200 26 C120 24 118 104 122 160 C124 214 104 238 118 262 C150 270 164 236 200 236 C236 236 250 270 282 262 C296 238 276 214 278 160 C282 104 280 24 200 26Z" fill="#e9bd5a" />
+      <path d="M184 190 h32 v34 h-32z" fill="#f3c3a2" />
+      <TeteAvant joue={50 + rondeur * 1.2} humeur={humeur} />
+    </>
+  );
+}
+
 /** India de face. rondeur : 0 (fine) à 10 (boule). bras : "bas" | "haut". humeur : "ok" | "joie" | "beurk" */
 export function India({ rondeur = 0, bras = "bas", humeur = "ok", ...props }) {
   const g = rondeur / 10;
   const rx = 42 + g * 92;
   const ry = 74 + g * 40;
   const joue = 50 + g * 12;
-  const t = { type: "spring", bounce: 0.55, duration: 0.7 };
+  const t = RESSORT;
   const ep = 200 - rx * 0.72;
   const dr = 200 + rx * 0.72;
   const mains = bras === "haut" ? [ep - 22, 86, dr + 22, 86] : humeur === "joie" ? [176, 238, 224, 238] : [ep - 42 - g * 26, 290, dr + 42 + g * 26, 290];
@@ -32,22 +68,7 @@ export function India({ rondeur = 0, bras = "bas", humeur = "ok", ...props }) {
       <motion.circle r="15" fill="#fbd3b6" initial={false} animate={{ cx: mains[2], cy: mains[3] }} transition={t} />
       {/* tête */}
       <path d="M184 190 h32 v34 h-32z" fill="#f3c3a2" />
-      <motion.ellipse cx="200" cy="134" ry="62" initial={false} animate={{ rx: joue }} transition={t} fill="#fbd3b6" />
-      <path d="M200 46 C142 46 136 104 140 146 C152 128 160 100 190 82 C222 96 244 116 260 146 C264 104 258 46 200 46Z" fill="#f6d27a" />
-      <path d="M190 82 C160 100 152 128 140 146 C132 180 146 220 128 250 C104 226 118 170 124 130 M260 146 C268 180 254 220 272 250 C296 226 282 170 276 130" fill="#f6d27a" />
-      <ellipse cx="163" cy="158" rx="13" ry="8" fill="#f59a9a" opacity=".6" /><ellipse cx="237" cy="158" rx="13" ry="8" fill="#f59a9a" opacity=".6" />
-      {humeur === "joie" ? (
-        <g stroke="#3a2a22" strokeWidth="5" fill="none" strokeLinecap="round"><path d="M166 140 q12 -14 24 0" /><path d="M210 140 q12 -14 24 0" /></g>
-      ) : (
-        <g>
-          {[178, 222].map((x) => <g key={x}><ellipse cx={x} cy="138" rx="13" ry="14" fill="#fff" /><circle cx={x} cy="139" r="9.5" fill="#3f9be0" /><circle cx={x} cy="139" r="4.6" fill="#16303f" /><circle cx={x + 3} cy="135" r="3" fill="#fff" /></g>)}
-          <path d="M163 131 q14 -13 28 -2 M209 129 q14 -11 28 2" stroke="#3a2a22" strokeWidth="4.5" fill="none" strokeLinecap="round" />
-          {humeur === "beurk" && <path d="M162 116 L190 124 M238 116 L210 124" stroke="#b98a35" strokeWidth="6" strokeLinecap="round" />}
-        </g>
-      )}
-      {humeur === "beurk" ? <path d="M184 178 q16 -14 32 0" stroke="#b0343f" strokeWidth="5" fill="none" strokeLinecap="round" />
-        : humeur === "joie" ? <path d="M180 166 h40 q-2 24 -20 24 q-18 0 -20 -24z" fill="#b0343f" />
-          : <path d="M184 170 q16 14 32 0" stroke="#d2475a" strokeWidth="6" fill="none" strokeLinecap="round" />}
+      <TeteAvant joue={joue} humeur={humeur} />
     </svg>
   );
 }

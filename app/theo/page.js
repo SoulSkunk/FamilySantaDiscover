@@ -31,7 +31,7 @@ const Drone = () => (
 );
 
 const intro = {
-  titre: <>Quiz hilarant<small>Es-tu un vrai mec ?</small></>,
+  titre: <>Quiz<small>Es-tu un vrai mec ?</small></>,
   texte: <><p>10 questions, zéro pitié. Théo, 22 ans, connu des services de Claude.</p><BoutonVocal nom="theo-vocal" className={styles.vocal}>▶ Message vocal reçu</BoutonVocal></>,
   bouton: "Lancer la mission",
   son: "tir",

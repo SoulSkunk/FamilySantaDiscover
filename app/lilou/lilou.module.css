@@ -16,7 +16,7 @@
 .carte .hanzi { font-size: 2em; line-height: 1; white-space: nowrap; }
 .cerisier { width: 100%; }
 
-.bienvenue { height: 100%; display: grid; place-content: center; justify-items: center; gap: 54px; padding: 30px; text-align: center; background: radial-gradient(circle, #56203f, #1f0b1c); color: #ffd9e6; font: 400 clamp(42px, 7vmin, 66px)/1.35 var(--titre), cursive; }
+.bienvenue { height: 100%; display: grid; place-content: center; justify-items: center; gap: 54px; padding: 30px; text-align: center; background: radial-gradient(circle, #56203f, #1f0b1c); color: #ffd9e6; font: 400 clamp(42px, 7vmin, 64px)/1.45 var(--titre), cursive; }
 .bienvenue b { color: #ff5c78; font-weight: 400; }
 .bienvenue .bouton { font-family: var(--texte); }
 .jeu { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom)); justify-items: center; }
@@ -28,3 +28,10 @@
 .rate { position: absolute; transform: translate(-50%, -50%); font: 400 40px/1 var(--chinois), serif; color: #e8203f; pointer-events: none; animation: rate .9s forwards; }
 @keyframes rate { to { opacity: 0; transform: translate(-50%, -150%); } }
 .aide { font-size: 21px; font-weight: 700; min-height: 1.4em; }
+.aide { text-align: center; }
+.aide small { display: block; font-size: 17px; color: #d3203f; }
+.voile { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; background: #2a1033b8; }
+.prise { width: min(560px, 100%); display: grid; justify-items: center; gap: 14px; padding: 30px; text-align: center; background: #fff; border-radius: 34px; box-shadow: 0 24px 60px #0006; }
+.prise svg { width: min(100%, 46vh); }
+.prise h3 { margin: 0; font: 400 clamp(32px, 5vmin, 42px)/1.2 var(--titre), cursive; color: #e0437c; }
+.prise p { font-size: 22px; font-weight: 700; line-height: 1.4; margin-bottom: 10px; }

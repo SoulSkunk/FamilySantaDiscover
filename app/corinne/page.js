@@ -11,9 +11,9 @@ const texte = Cormorant_Garamond({ weight: ["500", "700"], subsets: ["latin"], v
 const intro = {
   visuel: <div className={styles.portrait}><Chihuahua poil="#a8693a" clair="#ecd0a8" ombre="#85502a" /></div>,
   titre: "Pour toi, Maman",
-  texte: <p>50 ans sur le papier, beaucoup moins dans la tête.<br />Avant d'ouvrir ton cadeau, il y a un petit souci avec les chiens…</p>,
+  texte: <p>52 ans sur le papier, beaucoup moins dans la tête.<br />Avant d'ouvrir ton cadeau, il y a un petit souci avec les chiens…</p>,
   bouton: "🐾 Voir les dégâts",
-  son: "aboie",
+  son: "chihuahua-2",
 };
 const etapes = [{
   contenu: (
@@ -32,7 +32,7 @@ export default function PageCorinne() {
     <Experience
       cle="corinne" styles={styles} className={`${titre.variable} ${texte.variable}`}
       intro={intro} Jeu={Jeu} etapes={etapes}
-      victoire={{ texte: "Victoire !", fete: { couleurs: ["#c49a6c", "#f3e3cb", "#b3262e", "#e8b84a"], emojis: ["🐾", "🦴"] } }}
+      victoire={{ texte: "Victoire !", son: "chihuahua-3", fete: { couleurs: ["#c49a6c", "#f3e3cb", "#b3262e", "#e8b84a"], emojis: ["🐾", "🦴"] } }}
       decor={<><div className={styles.vent} aria-hidden><i /><i /><i /><i /></div><Decor elements={["🐾", "🦴", "🐾", "💩"]} nombre={13} /></>}
     />
   );

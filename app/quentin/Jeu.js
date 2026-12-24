@@ -5,7 +5,7 @@ import { jouer } from "../../lib/son";
 import { CARTES } from "./cartes";
 import s from "./quentin.module.css";
 
-const DUREE_EXTRAIT = 4;
+const DUREE_EXTRAIT = 7; // les morceaux de musique sont déjà coupés à 4 s
 const ESSAIS_AVANT_INDICE = 3;
 
 /** Mélange où aucune carte n'est déjà à sa place. */
@@ -89,15 +89,15 @@ export default function JeuQuentin({ gagner }) {
           return (
             <div key={place} ref={(el) => { if (el) cases.current[place] = el; }} className={s.case} style={{ zIndex: glisse === c ? 5 : 1 }}>
               <motion.div
-                key={carte.id} layoutId={carte.id} role="button" tabIndex={0} aria-label={carte.nom}
-                className={s.flash} data-etat={ok ? "vert" : rouge ? "rouge" : ""}
+                key={carte.id} layoutId={carte.id} role="button" tabIndex={0} aria-label={`${carte.nom} ${place + 1}`}
+                className={s.flash} data-carte={carte.id} data-photo={!!carte.photo} data-etat={ok ? "vert" : rouge ? "rouge" : ""}
                 drag={!ok} dragSnapToOrigin dragElastic={1} dragMomentum={false}
                 whileDrag={{ scale: 1.08, rotate: 3 }}
                 onDragStart={() => setGlisse(c)} onDragEnd={(ev) => lacher(place, ev)} onTap={() => ecouter(carte)}
               >
                 <b>{place + 1}</b>
-                <span data-long={typeof carte.img === "string" && [...carte.img].length > 2}>{carte.img}</span>
-                <small>{carte.nom}</small>
+                {carte.photo ? <img src={carte.photo} alt="" draggable={false} style={{ objectPosition: carte.cadrage }} />
+                  : <span data-long={!!carte.img}>{carte.img ?? "🔊"}</span>}
               </motion.div>
             </div>
           );

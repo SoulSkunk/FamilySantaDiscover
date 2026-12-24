@@ -32,9 +32,9 @@ const Cerisier = () => (
 const intro = {
   visuel: <Minou />,
   titre: <>Lilou <span className={styles.hanzi}>圣诞快乐</span></>,
-  texte: <p>Des chats, Séoul, de la musique… et quelqu'un qui se cache.</p>,
+  texte: <p>À ton tour mon bébé, j'espère que ça va te faire rigoler. Tu es prête ? C'est parti !</p>,
   bouton: "🎀 Entrer",
-  son: "miaou",
+  son: "kawaii-miaou",
 };
 const etapes = [
   { contenu: (<><h2>Ma belle chérie,</h2><p>Pour ce Noël tu as plusieurs cadeaux. Pour commencer, tu peux ouvrir ton premier cadeau.</p><Cerisier /></>), bouton: "🌸 C'est ouvert !" },
@@ -45,7 +45,7 @@ const etapes = [
 export default function PageLilou() {
   return (
     <Experience
-      cle="lilou" styles={styles} className={[titre, chinois, coreen, texte].map((f) => f.variable).join(" ")}
+      cle="lilou" sons={{ suite: "kawaii-bon" }} styles={styles} className={[titre, chinois, coreen, texte].map((f) => f.variable).join(" ")}
       intro={intro} Jeu={Jeu} etapes={etapes}
       victoire={{ texte: <span className={styles.hanzi}>恭喜</span>, son: "feu-artifice", fete: { feu: true, salves: 8, couleurs: ["#e8203f", "#ffc83d", "#ff8fbd", "#fff"] } }}
       decor={<Decor elements={["🌸", "♪", "猫", "🎀", "♫", "爱", "🐈", "福"]} nombre={18} taille={40} sens="monte" />}

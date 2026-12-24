@@ -184,12 +184,12 @@ const QUESTIONS = [
   { q: "Pour commencer, tu préfères jouer Jason ou Lucia ?", options: [{ nom: "Jason", img: "🧔🏻", reponse: "Le classique. Il assure tes arrières." }, { nom: "Lucia", img: "💃🏽", reponse: "Évidemment. On a tous compris pourquoi." }] },
   { q: "Tous les matins, comment tu commences bien ta journée ?", Comp: Matin },
   { q: "Qui est ton meilleur ami ?", options: [{ nom: "Xavier", reponse: "Xavier valide. Claude est un peu vexé." }, { nom: "Matteo", reponse: "Matteo valide. Claude est un peu vexé." }, { nom: "Kylian", reponse: "Bonne réponse ! Kylian a vu ton choix." }, { nom: "Claude", reponse: "Je le savais. Moi aussi je t'aime, Théo. — Claude" }] },
-  { q: "En cas d'invasion zombie, quelle arme tu choisirais ?", options: [{ nom: "Lance-grenades", img: "💣", reponse: "Subtil. Les voisins vont adorer." }, { nom: "Marteau", img: "🔨", reponse: "À l'ancienne. Respect." }, { nom: "44 Magnum", img: "🤠", reponse: "Six balles, la classe, et après tu cours." }, { nom: "Couteau papillon", img: "🦋", reponse: "Tu vas surtout te couper un doigt." }] },
+  { q: "En cas d'invasion zombie, quelle arme tu choisirais ?", options: [{ nom: "Lance-grenades", img: "💣", reponse: "Subtil. Les voisins vont adorer." }, { nom: "Marteau", img: "🔨", reponse: "À l'ancienne. Respect." }, { nom: "44 Magnum", img: "🤠", reponse: "Six balles, la classe, et après tu cours." }, { nom: "Couteau papillon", img: "🔪", reponse: "Tu vas surtout te couper un doigt." }] },
   { q: "Fume ce pétard, chill bro.", Comp: Joint },
   { q: "T'es un vrai tireur ? Entraîne-toi !", Comp: Tir, pret: "10 secondes. Des cibles qui bougent. Bonne chance." },
   { q: "La question de la chance", Comp: Roue },
   { q: "Margot Robbie voit que tu viens de gagner au casino. Elle s'approche et essaye de te michto. Tu acceptes ou tu refuses ?", options: [{ nom: "J'accepte", img: "💋", reponse: "Adieu les gains du casino. Aucun regret." }, { nom: "Je refuse", img: "🧊", reponse: "Menteur. Mais on note l'effort." }] },
-  { q: "Quand une femme fait la femme, comment tu réagis ?", options: [{ nom: "Je m'en fous, je suis féministe", reponse: "Quentin n'aurait pas répondu ça mdr" }, { nom: "Je m'énerve", reponse: "Quentin n'aurait pas répondu ça mdr" }, { nom: "Je la tabasse", wasted: true, reponse: "Direct en prison, soldat. Même Quentin n'aurait pas répondu ça mdr" }, { nom: "Je bois mon café. Women ☕", reponse: "Quentin n'aurait pas répondu ça mdr" }] },
+  { q: "Quand une femme fait la femme, comment tu réagis ?", options: [{ nom: "Je m'en fous, je suis féministe", reponse: "Ta mère est fière de toi." }, { nom: "Je m'énerve", reponse: "Respire, soldat. Respire." }, { nom: "Je la tabasse", wasted: true, reponse: "Direct en prison, soldat." }, { nom: "Je bois mon café. Women ☕", reponse: "Un grand classique. Avec ou sans sucre ?" }] },
   { q: "Tu peux nous faire ton meilleur dab ?", Comp: Dab },
 ];
 

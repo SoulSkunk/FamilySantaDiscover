@@ -10,7 +10,7 @@ import c from "./Experience.module.css";
 
 const DUREE_VICTOIRE = 3600;
 
-export default function Experience({ cle, styles, intro, Jeu, victoire, etapes, decor, className = "" }) {
+export default function Experience({ cle, styles, intro, Jeu, victoire, etapes, decor, sons, className = "" }) {
   const [phase, setPhase] = useState("intro");
   const [dejaGagne, setDejaGagne] = useState(false);
   const [etape, setEtape] = useState(0);
@@ -77,7 +77,7 @@ export default function Experience({ cle, styles, intro, Jeu, victoire, etapes, 
                 <div className={c.points} aria-hidden>{etapes.map((_, i) => <i key={i} data-on={i <= etape} />)}</div>
               )}
               {etape < etapes.length - 1 ? (
-                <motion.button className={styles.bouton} whileTap={{ scale: 0.93 }} onClick={() => { jouer("bon"); setEtape(etape + 1); }}>{e.bouton}</motion.button>
+                <motion.button className={styles.bouton} whileTap={{ scale: 0.93 }} onClick={() => { jouer(sons?.suite ?? "bon"); setEtape(etape + 1); }}>{e.bouton}</motion.button>
               ) : (
                 <button className={c.rejouer} onClick={() => setPhase("intro")}>Rejouer</button>
               )}
