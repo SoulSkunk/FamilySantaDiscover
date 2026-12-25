@@ -4,3 +4,4 @@ out/
 qr/
 .vercel
 *.log
+__pycache__/

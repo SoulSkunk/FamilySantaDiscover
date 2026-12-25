@@ -41,14 +41,12 @@
 @keyframes presse { 40% { transform: rotate(-9deg) scale(1.05); } }
 @keyframes jet { from { transform: translateX(34px); opacity: 1; } to { transform: translateX(-22px); opacity: 0; } }
 .sopalin { position: absolute; width: 124px; left: -62px; top: -62px; filter: drop-shadow(0 5px 5px #0003); }
-.cachette { position: absolute; width: clamp(130px, 19.5vmin, 180px); padding: 0; border: 0; background: none; }
+.cachette { position: absolute; width: clamp(170px, 26vmin, 240px); padding: 0; border: 0; background: none; }
 .cachette > svg { position: relative; display: block; width: 100%; }
 .cachette .bulle { bottom: 60%; max-width: 200px; font-size: 20px; }
 .cache { position: absolute; left: 20%; top: 6%; width: 60%; animation: surgit .4s cubic-bezier(.3, 1.6, .5, 1) both; }
 .cache svg { display: block; width: 100%; }
-.cache[data-fuit="true"] { z-index: 2; animation: file 1.2s ease-in both; }
 @keyframes surgit { from { transform: none; } to { transform: translateY(-52%); } }
-@keyframes file { 0% { transform: none; } 25%, 50% { transform: translateY(-60%); } 100% { transform: translate(95vw, -20%) rotate(12deg); } }
 
 /* ---- Promenade ---- */
 .dehors { position: absolute; inset: 0; z-index: 3; display: grid; align-items: center; overflow: hidden; background: linear-gradient(#8fbfd6, #dcecf1 50%, #f7fafb 50%); }

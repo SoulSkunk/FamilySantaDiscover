@@ -7,7 +7,10 @@ Tant qu'un fichier manque, le jeu utilise un remplaçant (bruitage ou dessin), r
 |---|---|
 | `corinne-facoco` | Voix : « Facoco, ils ont fait caca les chiens ! » |
 | `lilou-bienvenue` | Voix : « Bienvenue chérie, t'es prête ? Le cauchemar commence » |
-| `lilou-musique` | Musique pendant le « Où est Quentin ? » (en boucle) |
+| `lilou-musique-1` à `-6` | Musique de chaque décor, en boucle. Originales, composées par `scripts/lilou/musiques.py` |
+| `lilou-scene-1` à `-6`, `lilou-quentin-1` à `-6` | Décors et gros plans, rendus par `scripts/lilou/decors.py` (avec `app/lilou/zones.json`) |
+| `tir-1` à `-4` | Vrais coups de pistolet (Free Firearm Sound Library, CC0) |
+| `theo-pistolet` | L'arme du stand de tir |
 | `quentin-toreup` | Tore Up, Don Toliver (seules les 4 premières secondes sont jouées) |
 | `quentin-shatta` | Son shatta (4 premières secondes) |
 | `theo-vocal` | Message vocal « il est gentil Théooooo » |

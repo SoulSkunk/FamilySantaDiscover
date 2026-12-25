@@ -1,7 +1,9 @@
 "use client";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { jouer } from "../../lib/son";
+import { media } from "../../lib/medias";
+import { jouer, precharger } from "../../lib/son";
+import { creerEffets } from "./effets";
 import s from "./theo.module.css";
 
 const NUMERO = 23;
@@ -64,7 +66,9 @@ function Joint({ repondre }) {
   );
 }
 
-const DUREE_TIR = 10;
+const DUREE_TIR = 30;
+const TIRS = ["tir-1", "tir-2", "tir-3", "tir-4"]; // vrais enregistrements de pistolet
+const BOUCHE = 0.97; // hauteur de la bouche du canon dans l'image de l'arme
 function Tir({ repondre }) {
   const zone = useRef(null);
   const cibles = useRef([]);
@@ -72,6 +76,19 @@ function Tir({ repondre }) {
   const score = useRef(0);
   const [aff, setAff] = useState({ score: 0, reste: DUREE_TIR });
   const [impacts, setImpacts] = useState([]);
+  const scene = useRef(null);
+  const toile = useRef(null);
+  const arme = useRef(null);
+  const effets = useRef(null);
+  const nTir = useRef(0);
+
+  useEffect(() => {
+    precharger(TIRS);
+    effets.current = creerEffets(toile.current);
+    const ajuster = () => effets.current.taille();
+    window.addEventListener("resize", ajuster);
+    return () => window.removeEventListener("resize", ajuster);
+  }, []);
 
   useEffect(() => {
     const placer = () => ({ x: Math.random(), y: Math.random(), vx: (0.45 + Math.random() * 0.45) * (Math.random() < 0.5 ? -1 : 1), vy: (0.3 + Math.random() * 0.4) * (Math.random() < 0.5 ? -1 : 1), vire: 0.4 + Math.random() * 0.7 });
@@ -92,29 +109,48 @@ function Tir({ repondre }) {
         const el = cibles.current[i];
         el.style.transform = `translate(${c.x * (w - el.offsetWidth)}px, ${c.y * (h - el.offsetHeight)}px)`;
       });
+      effets.current?.dessiner(dt);
       const reste = DUREE_TIR - (t - debut) / 1000;
       setAff((a) => (a.reste === Math.ceil(reste) && a.score === score.current ? a : { score: score.current, reste: Math.max(0, Math.ceil(reste)) }));
       if (reste > 0) cadre = requestAnimationFrame(boucle);
-      else repondre(`${score.current} cible${score.current > 1 ? "s" : ""} ! ${score.current < 5 ? "Même Quentin tire mieux…" : score.current < 12 ? "Pas mal, soldat." : "Machine de guerre !"}`);
+      else repondre(`${score.current} cible${score.current > 1 ? "s" : ""} ! ${score.current < 15 ? "Même Quentin tire mieux…" : score.current < 36 ? "Pas mal, soldat." : "Machine de guerre !"}`);
     };
     cadre = requestAnimationFrame(boucle);
     return () => cancelAnimationFrame(cadre);
   }, [repondre]);
 
   function tirer(ev) {
-    jouer("tir");
+    jouer(TIRS[nTir.current++ % TIRS.length]);
     const r = zone.current.getBoundingClientRect();
     const i = cibles.current.indexOf(ev.target.closest("[data-cible]"));
     if (i >= 0) { score.current += 1; etat.current[i].touche = true; }
     setImpacts((l) => [...l.slice(-7), { id: ev.timeStamp, x: ev.clientX - r.left, y: ev.clientY - r.top, ok: i >= 0 }]);
+
+    // L'arme suit le doigt, recule, et tout le stand tremble.
+    const b = scene.current.getBoundingClientRect();
+    const cx = ev.clientX - b.left;
+    const cy = ev.clientY - b.top;
+    const { offsetWidth: la, offsetHeight: ha } = arme.current;
+    const ax = b.width * 0.5 + (cx - b.width * 0.5) * 0.55;
+    const bas = b.height;
+    const angle = Math.max(-0.6, Math.min(0.6, Math.atan2(cx - ax, bas - cy)));
+    const pos = `translate(${ax - la / 2}px, 0)`;
+    arme.current.style.transform = `${pos} rotate(${angle}rad)`;
+    arme.current.animate([{ transform: `${pos} rotate(${angle}rad) translateY(26px) scale(1.07)` }, { transform: `${pos} rotate(${angle}rad)` }], { duration: 170, easing: "ease-out" });
+    effets.current.tir(ax + Math.sin(angle) * ha * BOUCHE, bas - Math.cos(angle) * ha * BOUCHE, cx, cy, i >= 0);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) scene.current.animate([{ transform: "translate(-5px, 6px)" }, { transform: "translate(4px, -4px)" }, { transform: "translate(-2px, 2px)" }, { transform: "none" }], 150);
   }
 
   return (
     <div className={s.tir}>
       <div className={s.hud}><b>{aff.reste} s</b><b>{aff.score} pts</b></div>
+      <div ref={scene} className={s.pas}>
       <div ref={zone} className={s.stand} onPointerDown={tirer}>
         {[0, 1, 2, 3].map((i) => <div key={i} data-cible ref={(el) => { cibles.current[i] = el; }} className={s.cible} />)}
         {impacts.map((p) => <span key={p.id} className={s.impact} style={{ left: p.x, top: p.y }}>{p.ok ? "+1" : "✕"}</span>)}
+      </div>
+      <img ref={arme} className={s.pistolet} src={media("theo-pistolet")} alt="" draggable={false} />
+      <canvas ref={toile} className={s.effets} />
       </div>
     </div>
   );
@@ -186,7 +222,7 @@ const QUESTIONS = [
   { q: "Qui est ton meilleur ami ?", options: [{ nom: "Xavier", reponse: "Xavier valide. Claude est un peu vexé." }, { nom: "Matteo", reponse: "Matteo valide. Claude est un peu vexé." }, { nom: "Kylian", reponse: "Bonne réponse ! Kylian a vu ton choix." }, { nom: "Claude", reponse: "Je le savais. Moi aussi je t'aime, Théo. — Claude" }] },
   { q: "En cas d'invasion zombie, quelle arme tu choisirais ?", options: [{ nom: "Lance-grenades", img: "💣", reponse: "Subtil. Les voisins vont adorer." }, { nom: "Marteau", img: "🔨", reponse: "À l'ancienne. Respect." }, { nom: "44 Magnum", img: "🤠", reponse: "Six balles, la classe, et après tu cours." }, { nom: "Couteau papillon", img: "🔪", reponse: "Tu vas surtout te couper un doigt." }] },
   { q: "Fume ce pétard, chill bro.", Comp: Joint },
-  { q: "T'es un vrai tireur ? Entraîne-toi !", Comp: Tir, pret: "10 secondes. Des cibles qui bougent. Bonne chance." },
+  { q: "T'es un vrai tireur ? Entraîne-toi !", Comp: Tir, pret: "30 secondes. Des cibles qui bougent. Bonne chance." },
   { q: "La question de la chance", Comp: Roue },
   { q: "Margot Robbie voit que tu viens de gagner au casino. Elle s'approche et essaye de te michto. Tu acceptes ou tu refuses ?", options: [{ nom: "J'accepte", img: "💋", reponse: "Adieu les gains du casino. Aucun regret." }, { nom: "Je refuse", img: "🧊", reponse: "Menteur. Mais on note l'effort." }] },
   { q: "Quand une femme fait la femme, comment tu réagis ?", options: [{ nom: "Je m'en fous, je suis féministe", reponse: "Ta mère est fière de toi." }, { nom: "Je m'énerve", reponse: "Respire, soldat. Respire." }, { nom: "Je la tabasse", wasted: true, reponse: "Direct en prison, soldat." }, { nom: "Je bois mon café. Women ☕", reponse: "Un grand classique. Avec ou sans sucre ?" }] },

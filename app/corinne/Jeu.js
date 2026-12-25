@@ -100,23 +100,19 @@ function Nettoyage({ suite, dire }) {
 }
 
 /* ---- Cache-cache ---- */
-const FUITE = 3; // les chiens changent de cachette toutes les 3 erreurs
 const RATES = ["Personne ici…", "Juste un vieux jouet.", "Une chaussette ?!", "Des croquettes. Mais pas de chien.", "Raté !", "Rien… à part des poils."];
-const EVASIONS = 1; // le premier chien trouvé file entre les doigts
 
 const auHasard = (l) => l[Math.floor(Math.random() * l.length)];
-function placer(noms, interdits = []) {
-  const libres = NOMS_MEUBLES.filter((m) => !interdits.includes(m)).sort(() => Math.random() - 0.5);
-  return Object.fromEntries(noms.map((n, i) => [n, libres[i]]));
+function placer() {
+  const libres = [...NOMS_MEUBLES].sort(() => Math.random() - 0.5);
+  return Object.fromEntries(NOMS.map((n, i) => [n, libres[i]]));
 }
 
 function CacheCache({ suite, dire }) {
-  const [ou, setOu] = useState(() => placer(NOMS)); // chien -> meuble
+  const [ou] = useState(placer); // chien -> meuble, pour toute la partie
   const [trouves, setTrouves] = useState([]);
-  const [ouvert, setOuvert] = useState(null); // { id, texte?, chien?, fuit? }
+  const [ouvert, setOuvert] = useState(null); // { id, texte }
   const [fremit, setFremit] = useState(null);
-  const erreurs = useRef(0);
-  const evasions = useRef(0);
   const minuteur = useRef(null);
   useEffect(() => () => clearTimeout(minuteur.current), []);
 
@@ -127,15 +123,15 @@ function CacheCache({ suite, dire }) {
     return () => clearTimeout(t);
   }, [trouves.length, suite]);
 
-  // Seul indice : de temps en temps, une cachette occupée frémit un court instant.
+  // Indice : une cachette occupée remue souvent, bien visiblement.
   useEffect(() => {
     let fin;
     const t = setInterval(() => {
       const reste = NOMS.filter((n) => !trouves.includes(n));
       if (!reste.length) return;
       setFremit(ou[auHasard(reste)]);
-      fin = setTimeout(() => setFremit(null), 450);
-    }, 4200);
+      fin = setTimeout(() => setFremit(null), 900);
+    }, 1900);
     return () => { clearInterval(t); clearTimeout(fin); };
   }, [ou, trouves]);
 
@@ -143,33 +139,24 @@ function CacheCache({ suite, dire }) {
     if (ouvert || trouves.some((n) => ou[n] === id)) return;
     aboyer();
     const chien = NOMS.find((n) => ou[n] === id);
-    const caches = NOMS.filter((n) => !trouves.includes(n));
-    const pris = trouves.map((n) => ou[n]);
-    if (chien && evasions.current < EVASIONS) {
-      evasions.current += 1;
-      setOuvert({ id, chien, fuit: true, texte: "Il s'est échappé !" });
-      minuteur.current = setTimeout(() => { setOu((o) => ({ ...o, ...placer(caches, [...pris, id]) })); setOuvert(null); }, 1300);
-    } else if (chien) {
+    if (chien) {
       setTrouves([...trouves, chien]);
     } else {
-      erreurs.current += 1;
-      const bougent = erreurs.current % FUITE === 0;
-      setOuvert({ id, texte: bougent ? "Des petites pattes… Ils ont bougé !" : auHasard(RATES) });
-      minuteur.current = setTimeout(() => { if (bougent) setOu((o) => ({ ...o, ...placer(caches, pris) })); setOuvert(null); }, bougent ? 1500 : 850);
+      setOuvert({ id, texte: auHasard(RATES) });
+      minuteur.current = setTimeout(() => setOuvert(null), 850);
     }
   }
 
   return NOMS_MEUBLES.map((id, i) => {
-    const trouve = trouves.find((n) => ou[n] === id);
+    const chien = trouves.find((n) => ou[n] === id);
     const ici = ouvert?.id === id ? ouvert : null;
-    const chien = trouve ?? ici?.chien;
     return (
       <motion.button key={id} aria-label={`Regarder : ${id}`} data-chien={NOMS.find((n) => ou[n] === id) ?? ""} className={s.cachette}
-        style={{ left: `${13 + (i % 4) * 24.6}%`, top: `${43 + Math.floor(i / 4) * 21.5}%`, zIndex: ici ? 5 : 2 }} onClick={() => fouiller(id)}
-        initial={{ opacity: 0, x: "-50%", y: "-50%" }} animate={{ opacity: 1, x: "-50%", y: "-50%", rotate: ici ? [0, -7, 7, -3, 0] : fremit === id ? [0, 2.5, -2.5, 0] : 0 }} transition={{ duration: 0.35 }}>
-        {chien && <span className={s.cache} data-fuit={!!ici?.fuit}><Chihuahua {...CHIENS[chien]} /></span>}
+        style={{ left: `${19 + (i % 3) * 31}%`, top: `${50 + Math.floor(i / 3) * 29}%`, zIndex: ici ? 5 : 2 }} onClick={() => fouiller(id)}
+        initial={{ opacity: 0, x: "-50%", y: "-50%" }} animate={{ opacity: 1, x: "-50%", y: "-50%", rotate: ici ? [0, -7, 7, -3, 0] : fremit === id ? [0, 5, -5, 5, -5, 0] : 0 }} transition={{ duration: fremit === id ? 0.8 : 0.35 }}>
+        {chien && <span className={s.cache}><Chihuahua {...CHIENS[chien]} /></span>}
         <Meuble id={id} />
-        {ici?.texte && <span className={s.bulle}>{ici.texte}</span>}
+        {ici && <span className={s.bulle}>{ici.texte}</span>}
       </motion.button>
     );
   });
